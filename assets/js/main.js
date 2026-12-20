@@ -5,19 +5,18 @@
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- hero entrance, header state, gentle parallax ---------- */
-  const hero = $('.hero');
-  $$('.hero__title .w>span').forEach((s, i) => { s.style.transitionDelay = (0.08 + i * 0.07) + 's'; });
-  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('loaded')));
-  const topState = () => root.classList.toggle('at-top', !!hero && scrollY < hero.offsetHeight - 90 && !root.classList.contains('menu-open'));
-  topState(); addEventListener('scroll', topState, { passive: true });
-  const art = $('.hero__art');
-  if (art && !reduce && matchMedia('(pointer:fine)').matches) {
-    hero.addEventListener('pointermove', e => {
-      const r = hero.getBoundingClientRect();
-      art.style.setProperty('--px', ((e.clientX - r.left) / r.width - .5) * -24 + 'px');
-      art.style.setProperty('--py', ((e.clientY - r.top) / r.height - .5) * -24 + 'px');
-    });
+  /* ---------- typewriter hero ---------- */
+  const type = $('.type'), live = $('.type__live');
+  if (type && live) {
+    const text = type.dataset.text;
+    live.innerHTML = [...text].map(ch => `<span class="c">${ch === ' ' ? ' ' : ch}</span>`).join('') + '<span class="type__caret"></span>';
+    const chars = $$('.c', live);
+    if (reduce) chars.forEach(c => c.classList.add('on'));
+    else {
+      let i = 0;
+      const step = () => { if (i < chars.length) { chars[i++].classList.add('on'); setTimeout(step, chars[i - 1].textContent === ' ' ? 40 : 70); } };
+      setTimeout(step, 350);
+    }
   }
 
   /* ---------- kinetic word band ---------- */
