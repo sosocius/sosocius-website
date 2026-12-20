@@ -68,10 +68,10 @@ ul{padding:0;list-style:none}
 .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:120px var(--gut) 80px;background:var(--ink);text-align:center}
 .type{position:relative;display:inline-block;max-width:900px;font:700 clamp(40px,6.4vw,78px)/1.15 var(--font);letter-spacing:-.01em}
 .type__ghost{visibility:hidden}
-.type__live{position:absolute;inset:0;background:linear-gradient(90deg,#fff 0%,#f2f2ff 28%,var(--or-2) 62%,var(--or) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.type__live{position:absolute;inset:0;color:var(--or)}
 .type__live .c{opacity:0}
 .type__live .c.on{opacity:1;transition:opacity .25s}
-.type__caret{display:inline-block;width:.06em;height:.9em;margin-left:.04em;vertical-align:-.08em;background:var(--or-2);animation:blink .9s steps(1) infinite}
+.type__caret{display:inline-block;width:.06em;height:.9em;margin-left:.04em;vertical-align:-.08em;background:var(--or);animation:blink .9s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .no-js .type__live,.type.is-static .type__live .c{opacity:1}
 
