@@ -5,17 +5,23 @@
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- typewriter hero ---------- */
+  /* ---------- typewriter hero (types from the centre, letters fade grey -> indigo) ---------- */
   const type = $('.type'), live = $('.type__live');
   if (type && live) {
     const text = type.dataset.text;
-    live.innerHTML = [...text].map(ch => `<span class="c">${ch === ' ' ? ' ' : ch}</span>`).join('') + '<span class="type__caret"></span>';
-    const chars = $$('.c', live);
-    if (reduce) chars.forEach(c => c.classList.add('on'));
+    if (reduce) { live.textContent = text; root.classList.add('typed'); }
     else {
+      live.textContent = '';
+      const caret = document.createElement('span'); caret.className = 'type__caret'; live.appendChild(caret);
       let i = 0;
-      const step = () => { if (i < chars.length) { chars[i++].classList.add('on'); setTimeout(step, chars[i - 1].textContent === ' ' ? 40 : 70); } };
-      setTimeout(step, 350);
+      const step = () => {
+        if (i >= text.length) { root.classList.add('typed'); return; }
+        const ch = text[i++], s = document.createElement('span');
+        s.className = 'c'; s.textContent = ch;
+        live.insertBefore(s, caret);
+        setTimeout(step, ch === ' ' ? 45 : 75);
+      };
+      setTimeout(step, 400);
     }
   }
 

@@ -67,13 +67,13 @@ ul{padding:0;list-style:none}
 /* hero: typewriter */
 .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:120px var(--gut) 80px;background:var(--ink);text-align:center}
 .type{position:relative;display:inline-block;max-width:900px;font:700 clamp(40px,6.4vw,78px)/1.15 var(--font);letter-spacing:-.01em}
-.type__ghost{visibility:hidden}
-.type__live{position:absolute;inset:0;color:var(--or)}
-.type__live .c{opacity:0}
-.type__live .c.on{opacity:1;transition:opacity .25s}
+.type__ghost{display:none}
+.type__live{color:var(--or)}
+.js .type__live .c{animation:cin .55s ease forwards}
+@keyframes cin{from{opacity:0;color:#5b5b66}to{opacity:1;color:var(--or)}}
 .type__caret{display:inline-block;width:.06em;height:.9em;margin-left:.04em;vertical-align:-.08em;background:var(--or);animation:blink .9s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.no-js .type__live,.type.is-static .type__live .c{opacity:1}
+.js .hero .btn{opacity:.3;transition:opacity .9s var(--ease),background .3s,transform .3s var(--ease),box-shadow .3s}
+.typed .hero .btn{opacity:1}
 
 /* kinetic band */
 .kinetic{position:relative;height:clamp(420px,62vw,680px);overflow:hidden;background:#0a0a12;isolation:isolate}
@@ -241,5 +241,5 @@ ul{padding:0;list-style:none}
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
   .js .fade{opacity:1;transform:none}
-  .type__live .c{opacity:1}
+  .js .hero .btn{opacity:1}
 }
